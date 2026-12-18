@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.playwright-cli/
+.DS_Store
+
+# Keep final launch assets, ignore local builds and render intermediates.
+/output/*
+!/output/Between-Worlds-Launch.mp4
+!/output/Between-Worlds-Web.mp4
+!/output/Between-Worlds-Key-Art.jpg
+!/output/launch/
+/output/launch/*
+!/output/launch/score.wav

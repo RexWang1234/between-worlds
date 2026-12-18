@@ -1,0 +1,293 @@
+dialog.chronicle {
+  --ch-tint: #ffdd9b;
+  --ch-paper: #14201f;
+  --ch-line: #e3b97345;
+  --ch-mark: #d7664d;
+  --ch-quiet: #ccd0c4;
+  --ch-pad: clamp(17px, 3vw, 28px);
+  inset: 0;
+  margin: auto;
+  padding: var(--ch-pad);
+  width: min(550px, calc(100vw - 28px));
+  max-width: none;
+  max-height: calc(100dvh - 34px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  border: 1px solid #e2bc7bba;
+  border-radius: 10px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 14% 0%, #73533460, transparent 52%), linear-gradient(136deg, #182a25f7, #0b141ef7);
+  box-shadow:
+    0 24px 70px #07081670,
+    inset 0 0 0 4px var(--ch-paper),
+    inset 0 0 0 5px var(--ch-line);
+  font:
+    14px/1.65 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--ch-line) transparent;
+  scrollbar-width: thin;
+  user-select: text;
+}
+dialog.chronicle::backdrop {
+  background: #050d1760;
+  backdrop-filter: blur(3px);
+}
+dialog.chronicle.ch-future {
+  --ch-tint: #96f1f4;
+  --ch-paper: #0c1526;
+  --ch-line: #6ddcee44;
+  --ch-mark: #ff6a82;
+  --ch-quiet: #c6dde8;
+  border-color: #8ccddb9e;
+  border-radius: 5px;
+  background:
+    radial-gradient(ellipse at 18% 0%, #14607562, transparent 46%), linear-gradient(136deg, #112236f7, #0c1325f7);
+}
+.chronicle .ch-art {
+  width: 40px;
+  height: auto;
+  stroke-width: 2.5;
+  color: var(--ch-tint);
+  flex-shrink: 0;
+}
+.ch-art .ch-wash {
+  fill: var(--ch-tint);
+  fill-opacity: 0.14;
+}
+.ch-art .ch-gold {
+  fill: var(--ch-mark);
+  stroke: var(--ch-tint);
+}
+.ch-art .ch-cut {
+  fill: var(--ch-paper);
+  stroke: none;
+}
+.ch-top,
+.ch-options,
+.ch-index,
+.ch-seals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.chronicle #ch-title {
+  font: 700 clamp(22px, 2.2vw, 27px) / 1.36 var(--serif);
+  letter-spacing: 0.08em;
+}
+.chronicle small {
+  color: var(--ch-tint);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+}
+.ch-top button {
+  color: var(--ch-tint);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -3px -4px -3px 8px;
+}
+.chronicle button:hover {
+  color: var(--ch-tint);
+  background: #ffffff0d;
+}
+.ch-goal {
+  padding: 15px 17px;
+  margin: 19px 0;
+  border-left: 2px solid var(--ch-mark);
+  background: linear-gradient(90deg, #ffffff0a, transparent);
+  color: var(--ch-quiet);
+}
+.chronicle h3 {
+  font: 700 18px/1.5 var(--serif);
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  margin: 0;
+}
+.ch-goal h3 {
+  margin: 3px 0 5px;
+}
+.ch-seals {
+  margin: 0 0 18px;
+  align-items: stretch;
+}
+.ch-site {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+  font-size: 12px;
+  color: var(--ch-quiet);
+}
+.ch-site + .ch-site {
+  border-left: 1px solid var(--ch-line);
+}
+.ch-site b {
+  grid-column: 1/-1;
+  color: var(--ink);
+  font: 600 15px/1.5 var(--serif);
+  margin-bottom: 4px;
+}
+.ch-site span {
+  white-space: nowrap;
+}
+.ch-site .ch-lit {
+  color: var(--ch-tint);
+}
+.ch-index {
+  padding: 10px 0;
+  color: var(--ch-tint);
+  font-size: 13px;
+  border-bottom: 1px solid var(--ch-line);
+}
+.ch-shelf button {
+  width: 100%;
+  padding: 9px 1px;
+  gap: 15px;
+  font: 600 16px/1.4 var(--serif);
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--ch-line);
+  text-align: left;
+}
+.ch-shelf button span {
+  flex: 1;
+}
+.ch-shelf button > svg:last-child {
+  width: 16px;
+  color: var(--ch-tint);
+}
+.ch-help {
+  margin: 16px 0 1px;
+  font-size: 12px;
+  color: var(--ch-quiet);
+}
+.ch-help span {
+  white-space: nowrap;
+}
+dialog.chronicle.ch-story[open] {
+  display: grid;
+  grid-template-columns: minmax(106px, 1fr) 4.8fr;
+  align-items: center;
+  gap: var(--ch-pad);
+  inset: auto 0 calc(env(safe-area-inset-bottom) + clamp(14px, 6vh, 58px));
+  padding-block: 18px;
+  width: min(836px, calc(100vw - 32px));
+  max-height: calc(
+    100dvh - 12px - clamp(14px, 6vh, 58px) - env(safe-area-inset-bottom) - env(safe-area-inset-top)
+  );
+}
+dialog.chronicle.ch-story::backdrop {
+  background: linear-gradient(180deg, transparent 29%, #030a1330 60%, #030a1388);
+  backdrop-filter: none;
+}
+.ch-artwork {
+  background: radial-gradient(ellipse, #98693b39, transparent 70%);
+  padding: 0;
+}
+.ch-future .ch-artwork {
+  background: radial-gradient(ellipse, #0671a33d, transparent 70%);
+}
+.ch-artwork .ch-art {
+  width: 100%;
+  stroke-width: 1.56;
+  display: block;
+}
+.ch-reading #ch-title {
+  font-size: clamp(20px, 2.1vw, 25px);
+  margin: 4px 0 11px;
+  letter-spacing: 0.05em;
+}
+.ch-prose p {
+  font: 500 clamp(15px, 1.42vw, 17px) / 1.78 var(--serif);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  margin: 7px 0 0;
+}
+.ch-options {
+  gap: 7px;
+  margin-top: 13px;
+  padding-top: 8px;
+  border-top: 1px solid var(--ch-line);
+}
+.ch-options button {
+  padding: 5px 0;
+  color: var(--ch-tint);
+  font-size: 14px;
+  gap: 9px;
+}
+.ch-options button:first-child {
+  color: var(--ch-quiet);
+}
+.ch-options kbd {
+  font-size: 12px;
+  width: 22px;
+  min-width: 22px;
+  height: 21px;
+  box-shadow: none;
+  background: none;
+  border-color: var(--ch-line);
+}
+.ch-options svg {
+  width: 15px;
+}
+@media (max-width: 640px) {
+  dialog.chronicle.ch-story[open] {
+    display: block;
+    width: calc(100vw - 20px);
+    padding-block: 16px;
+  }
+  .ch-reading #ch-title {
+    margin: 5px 0 12px;
+    max-width: calc(100% - 73px);
+    font-size: 19px;
+  }
+  .ch-artwork {
+    width: 51px;
+    position: absolute;
+    right: calc(var(--ch-pad) + 36px);
+    top: 17px;
+  }
+  .ch-prose p {
+    line-height: 1.68;
+    letter-spacing: 0.02em;
+  }
+  .ch-options button {
+    min-height: 37px;
+  }
+  .ch-site {
+    grid-template-columns: 1fr;
+  }
+  .ch-site span {
+    line-height: 1.75;
+  }
+  .ch-goal {
+    padding: 10px 12px;
+    margin: 14px 0;
+  }
+  .ch-shelf button {
+    gap: 9px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 430px) {
+  dialog.chronicle.ch-story[open] {
+    padding-block: 12px;
+  }
+  .ch-reading #ch-title {
+    font-size: 19px;
+    margin: 4px 0;
+  }
+  .ch-prose p {
+    line-height: 1.45;
+    font-size: 15px;
+  }
+  .ch-options {
+    margin-top: 9px;
+    padding-top: 4px;
+  }
+}
+
+body:has(dialog.chronicle.ch-story[open]) :is(footer, #duel, #notice, #pins, #quest, #belt) {
+  visibility: hidden;
+}

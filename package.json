@@ -1,0 +1,25 @@
+{
+  "name": "between-worlds",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && node tools/build.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "offline": "npm run build && node standalone.mjs",
+    "actor": "node --experimental-strip-types tools/build-courier.mjs",
+    "test": "node --experimental-strip-types tools/movement-check.mjs && node --experimental-strip-types tools/pose-check.mjs && node tools/rig-check.mjs public/actors/courier.glb Walk Run && node tools/rig-check.mjs public/actors/swordsman.glb Walk Run && node --experimental-strip-types tools/swordsman-check.mjs && node --experimental-strip-types tools/combat-check.mjs && node --experimental-strip-types tools/market-check.mjs && node --experimental-strip-types tools/world-check.mjs && node --experimental-strip-types tools/camera-check.mjs && node --experimental-strip-types tools/run-motion-check.mjs && node --experimental-strip-types tools/run-combat-check.mjs && node --experimental-strip-types tools/run-route-check.mjs && node --experimental-strip-types tools/city-motion-check.mjs && node --experimental-strip-types tools/city-check.mjs && node --experimental-strip-types tools/city-tour-check.mjs && node --experimental-strip-types tools/city-street-check.mjs && node --experimental-strip-types tools/city-flow-check.mjs && node --experimental-strip-types tools/city-combo-check.mjs && node --experimental-strip-types tools/city-shop-check.mjs && node --experimental-strip-types tools/city-sword-check.mjs && node --experimental-strip-types tools/city-sidearm-check.mjs && node --experimental-strip-types tools/city-roll-check.mjs && node --experimental-strip-types tools/city-steering-check.mjs && node --experimental-strip-types tools/city-skills-check.mjs && node --experimental-strip-types tools/city-skill-pose-check.mjs && node --experimental-strip-types tools/city-boss-check.mjs && node --experimental-strip-types tools/city-pursuit-check.mjs && node --experimental-strip-types tools/city-rush-check.mjs && node --experimental-strip-types tools/city-lanterns-check.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.12.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  },
+  "overrides": {
+    "postcss": "https://registry.npmjs.org/postcss/-/postcss-8.5.35.tgz"
+  }
+}

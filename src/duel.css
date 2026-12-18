@@ -1,0 +1,242 @@
+/* Leave the centre of the bridge clear even during an encounter. */
+#duel {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + clamp(22px, 4.4vh, 52px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(470px, 100vw - 490px);
+  font: 600 15px/1.1 var(--serif);
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 12px #080f14;
+  text-align: center;
+  pointer-events: none;
+}
+#duel::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -40px -20% -36px;
+  background: radial-gradient(ellipse, #070f18ad, transparent 71%);
+}
+#bars {
+  display: grid;
+  grid-template-columns: 1fr 42px 1fr;
+  align-items: center;
+}
+#bars b {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+#bars em {
+  font:
+    500 13px/1.1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+#bars strong {
+  display: grid;
+  align-content: center;
+  background: #922c23d9;
+  color: #fff3d9;
+  width: 27px;
+  height: 27px;
+  margin: 5px auto 0;
+  border: 1px solid #efcb91;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #421d1399,
+    0 2px 8px #151011aa;
+  font: 700 16px/1 var(--serif);
+}
+.track {
+  display: block;
+  background: #120f13bd;
+  border: 1px solid #e9d7ae9c;
+  box-shadow: 0 1px 6px #170e0daa;
+  margin-top: 8px;
+  padding: 1px;
+  transform: skew(-22deg);
+}
+.track span {
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, #449d94, #adffdb);
+  transform-origin: left;
+  transition: transform 0.12s;
+}
+#foeLife {
+  transform-origin: right;
+  background: linear-gradient(90deg, #ffb184, #d5523d);
+}
+#verdict {
+  letter-spacing: 0.12em;
+  font-size: clamp(20px, 2vw, 28px);
+}
+#verdict small {
+  display: block;
+  margin-top: 8px;
+  font:
+    500 13px/1.3 system-ui,
+    sans-serif;
+  color: var(--tone);
+  letter-spacing: 0.08em;
+}
+#instruction {
+  margin-top: 11px;
+  font:
+    500 13px/1.4 system-ui,
+    sans-serif;
+  letter-spacing: 0.08em;
+  color: #ffeed0;
+}
+#instruction:empty,
+.clean #duel {
+  display: none;
+}
+footer {
+  gap: clamp(12px, 1.7vw, 24px);
+  font-size: clamp(14px, 1.28vw, 16px);
+}
+footer button {
+  padding: 9px 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-shadow: inherit;
+  gap: 10px;
+}
+footer button:hover,
+footer button:active,
+#trial {
+  color: var(--tone);
+}
+footer button:active kbd {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+#dodge kbd {
+  min-width: 54px;
+}
+#dodge {
+  position: relative;
+}
+#dodge[data-charging] {
+  color: #fff9;
+}
+#dodge[data-charging]::after {
+  position: absolute;
+  content: '';
+  top: calc(100% - 3px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(var(--charge));
+  background: var(--tone);
+}
+#attack {
+  touch-action: none;
+}
+@media (min-width: 761px) and (max-width: 990px) {
+  footer {
+    gap: 11px;
+    letter-spacing: 0.03em;
+  }
+  footer button,
+  .move,
+  #switch {
+    gap: 7px;
+  }
+}
+@media (max-width: 850px) {
+  #duel {
+    width: min(420px, 88vw);
+    top: calc(env(safe-area-inset-top) + 92px);
+  }
+}
+@media (pointer: coarse), (max-width: 760px) {
+  .mobile {
+    display: flex;
+  }
+  .desktop {
+    display: none !important;
+  }
+  footer {
+    gap: clamp(9px, 3.2vw, 17px);
+    font-size: 15px;
+    letter-spacing: 0.03em;
+  }
+  footer button,
+  #switch {
+    gap: 4px;
+    min-height: 44px;
+  }
+  #switch .mobile {
+    display: none;
+  }
+  .move.mobile,
+  .move.mobile + i {
+    display: none;
+  }
+  #instruction {
+    font-size: 12px;
+  }
+  #bars {
+    font-size: 14px;
+  }
+  #bars em {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  footer {
+    gap: 7px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 540px) {
+  #duel {
+    top: 17px;
+    width: min(380px, 100vw - 436px);
+  }
+  #instruction {
+    margin-top: 6px;
+  }
+}
+@media (max-height: 540px) and (max-width: 720px) {
+  #duel {
+    top: 72px;
+    width: min(360px, 88vw);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track span {
+    transition: none;
+  }
+}
+#relay:not(:empty) {
+  margin-top: 0.65em;
+  letter-spacing: 0.1em;
+  color: var(--tone);
+  font-size: 17px;
+}
+#bars[hidden] ~ #relay {
+  display: none;
+}
+#duel.charging #instruction {
+  color: #ffe7b3;
+  text-shadow:
+    0 1px 4px #290900,
+    0 1px 11px #9c1a00,
+    0 1px 15px #5a1000;
+}
+#duel.boss #enemyName {
+  color: #ffe19d;
+  font-weight: 700;
+}
+#duel.boss #foeLife {
+  background: linear-gradient(90deg, #ffcd6d, #dc3c4e 60%, #a42f65);
+}

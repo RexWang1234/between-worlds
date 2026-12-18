@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#172328" />
+    <title>两界 · 凌空逐影</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ac3924' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23ffe8bf' stroke-width='2' d='M3 15L16 4l13 11-13 13z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/city.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="双城街坊，键盘游玩。按 P 查看地图和操作。"></canvas>
+    <div id="shade"></div>
+    <div id="shift"></div>
+    <header>
+      <section class="vitals">
+        <b class="seal">兩<br />界</b>
+        <div>
+          <strong id="hero">陆舟</strong><span id="realm">上城 · 长安</span>
+          <div class="hp"><i id="health"></i></div>
+          <span id="area">南市</span> <span id="wallet"></span>
+        </div>
+      </section>
+      <button id="compass" title="按 P 选路线">
+        <span id="bearing"></span><small id="elapsed"></small
+        ><span id="boss" hidden><i id="boss-health"></i></span>
+      </button>
+      <section class="options">
+        <button id="sound" title="声音 M" aria-label="声音 M" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3Z" />
+            <path class="on" d="M15.5 8q4 4 0 8M18.5 5q7 7 0 14" />
+            <path class="off" d="m16 9 6 6m-6 0 6-6" />
+          </svg>
+        </button>
+        <button id="pause" title="暂停与选点 Esc">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></svg>
+        </button>
+      </section>
+    </header>
+    <button id="map" title="地图与试跳点 P">
+      <canvas id="radar" width="320" height="320"></canvas><span>地图 · 身法 <kbd>P</kbd></span>
+    </button>
+    <aside id="chain" hidden>
+      <strong id="hits"></strong> 连击<span id="special"></span>
+      <div><i id="clock"></i></div>
+    </aside>
+    <aside id="flow" hidden aria-label="身法连招">
+      <div class="gauge"><strong id="links"></strong><span>COMBO</span><em id="rank"></em></div>
+      <div class="flowTrack"><i id="window"></i></div>
+      <div class="flowScore"><b id="score"></b><span id="gain"></span></div>
+      <div id="line"></div>
+      <small id="duelHits"></small>
+    </aside>
+    <div id="callout" role="status"><strong></strong><small></small></div>
+    <section id="objective">
+      <span id="eyebrow"></span>
+      <h1 id="goal"></h1>
+      <p id="hint"></p>
+    </section>
+    <output id="frame" hidden
+      ><b id="frameIndex"></b><span id="framePose"></span><span>句号键 逐帧　·　I 继续</span></output
+    >
+    <footer>
+      <div><kbd>WASD</kbd> 移动</div>
+      <div><kbd>Shift</kbd> 疾跑</div>
+      <div><kbd>K</kbd> 跳跃</div>
+      <div><kbd id="dash">Space</kbd> <span id="evadeName">冲刺</span></div>
+      <div><kbd>J</kbd> <span id="attackName">挥剑</span></div>
+      <div><kbd>Tab</kbd> 切界</div>
+      <div id="turn"><kbd>Q E</kbd> 转向</div>
+      <div><kbd>F</kbd> 互动</div>
+      <div><kbd>R</kbd> 重试</div>
+    </footer>
+    <dialog id="menu">
+      <div class="row">
+        <section class="tabs">
+          <button id="districts" aria-pressed="true">城中舆图</button
+          ><button id="moves" aria-pressed="false">身法谱 <small id="count"></small></button
+          ><button id="optionsTab" aria-pressed="false">镜头与玩法</button>
+        </section>
+        <button id="close" aria-label="继续游玩">×</button>
+      </div>
+      <div id="places">
+        <div class="grid">
+          <canvas id="atlas" width="860" height="860" aria-label="当前分类的可选地点"></canvas>
+          <div id="directory">
+            <div id="categories" aria-label="地图分类"></div>
+            <div id="locations"></div>
+            <small id="advice"></small>
+            <div id="directions">
+              <button id="walk">步行引路</button>
+              <button id="visit" class="primary">直接前往</button>
+            </div>
+          </div>
+        </div>
+        <div id="tally"></div>
+      </div>
+      <div id="settings" hidden>
+        <h3>视角</h3>
+        <nav aria-label="比较镜头">
+          <button data-lens="A" title="1 原版斜俯视"><kbd>1</kbd>A 斜俯</button>
+          <button data-lens="B" title="2 透视斜俯"><kbd>2</kbd>B 透视</button>
+          <button data-lens="C" title="3 第三人称跟随"><kbd>3</kbd>C 跟随</button>
+        </nav>
+        <p>滚轮调远近。跟随镜头可拖动画面或按 Q、E 转向。按 M 开关声音。</p>
+        <h3>身法连招</h3>
+        <p>
+          2.6
+          秒内接上下一招。踏不同屋顶、沿索滑行、空中冲刺、切界和击杀都能串起来。招式越丰富，分数越高。受击会结算，本次最高分保留到刷新。
+        </p>
+        <h3>街战</h3>
+        <p>
+          走进东津桥、北街或西津桥就能交手，离开即可脱战。各守两波，再回城心挑战首领。获胜后在擂台按 F
+          重新守城。影刺客会沿红色窄扇形突进，侧闪后按 J 反击。首领半血后交替使用突进和环形冲击。
+        </p>
+        <p>
+          陆舟按住 J 连斩，挥剑时用 WASD 转向。岑七按住 J 连射，用方向键瞄准，松开方向键可自动索敌。
+          空格冲刺或翻滚，途中点 J 接破风斩或翻滚快射。命中后按 Tab 换人接 J 合击。
+        </p>
+        <p>
+          高处按 J 下劈。敌人出手时用空格闪避，立即按 J 反击。跳到小怪上方，下落时按 K 借力腾空，再按 J 追击。
+        </p>
+        <p>
+          靠近首领，按住 J 普攻，点 L 挑飞并打断蓄力。保持按住 J 追击，趁首领浮空按 O 把它砸回地面。
+          想跟着跃起，就在 L 命中时按 K，按住 J 连打两次，再按 O。陆舟使出「落星」，岑七呼叫「天罚」。
+        </p>
+        <p>
+          敌人聚在一起时，地面连按 L → U → O，挑飞后贯穿一排敌人，再砸向目标周围。松开方向自动瞄准，或用 WASD
+          转向。切界保留冷却，L 为 2.4 秒，U 为 3.2 秒，O 为 4.2 秒。
+        </p>
+        <p>跳起后按 L 横斩，每次腾空限一次。命中后借力升高，按 Tab 切界再按 J 下劈。</p>
+        <p>按 I 定格动作，句号键每次前进一帧。可按住方向和攻击键尝试转身，滚轮拉近观察。再按 I 继续。</p>
+        <h3>四方寻灯</h3>
+        <p>
+          点亮任一盏灯开始计时。选「步行引路」可沿小地图虚线去下一处。途中传送或按 R
+          重试会结束计时，仍可收集。按 T 重新寻灯。
+        </p>
+        <h3>灯芯与商铺</h3>
+        <p>
+          站在店前按 X 换款，按 F
+          领取、装备或收起。伙伴与配饰各有一款免费。守街、点灯或首次完成飞檐可得灯芯，解锁另一款。客栈免费恢复体力。两城通用。
+        </p>
+      </div>
+      <div id="guide" hidden>
+        <p>点击招式直接试跑。2.6 秒内接下一招，落在不同屋顶也能得分。</p>
+        <div class="practice">
+          <button id="canal">水巷飞檐　↗</button>
+          <span>掠水、空翻、切界，沿客栈外墙登顶</span>
+        </div>
+        <div class="practice">
+          <a href="?practice=boss" target="_blank" rel="noopener">首领练习　↗</a>
+          <span>L 挑飞 → K 跃起 → 按住 J → O 重砸。另开练习页，R 重来。</span>
+        </div>
+        <div id="techniques"></div>
+        <p id="shared"></p>
+      </div>
+      <div class="row">
+        <a href="./run.html">↖ 原版飞檐挑战</a
+        ><label><input type="checkbox" id="clean" /> 精简界面 <kbd>H</kbd></label
+        ><label><input type="checkbox" id="reduced" /> 减少动效</label
+        ><button class="primary" id="resume">继续游玩</button>
+      </div>
+    </dialog>
+    <div id="load" role="status"><strong>兩界</strong><span>正在铺开街巷</span></div>
+    <script type="module" src="/src/city.ts"></script>
+  </body>
+</html>

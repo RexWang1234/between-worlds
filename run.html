@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#102024" />
+    <title>两界 · 飞檐</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ac3924' d='M0 0h32v32H0z'/%3E%3Cpath fill='none' stroke='%23ffe8bf' stroke-width='2' d='M3 15L16 4l13 11-13 13z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/run.css" />
+  </head>
+  <body>
+    <canvas
+      id="stage"
+      aria-label="两界飞檐。方向键或 WASD 移动，Shift 加速，K 起跳，再按二段跳，空格冲刺，J 出剑或空中下劈，Tab 切换两界，P 选挑战。"
+    ></canvas>
+    <div class="vignette"></div>
+    <main id="hud">
+      <div class="identity">
+        <span class="seal">兩<br />界</span>
+        <div>
+          <div class="area">
+            <h1 id="place">栖霞长街</h1>
+            <small id="actor">陆舟</small>
+          </div>
+          <div class="vitals">
+            <div class="bar"><i id="health"></i></div>
+            <b id="hp">100</b>
+          </div>
+        </div>
+      </div>
+      <div class="objective">
+        <button id="choose" title="选择挑战 (P)">
+          <svg viewBox="0 0 24 24"><path d="M5 22V3m0 1c7-5 7 5 15 0v10c-8 5-8-5-15 0" /></svg
+          ><strong id="modeName">自由行</strong><span id="metric"></span><span class="chev">⌄</span>
+        </button>
+        <div id="prompt"></div>
+        <div id="track">
+          <div id="route"></div>
+          <i id="here"></i>
+        </div>
+      </div>
+      <nav>
+        <div class="points"><small>得分</small><b id="score">0</b><small id="best">最佳 —</small></div>
+        <button id="audio" aria-label="声音 (M)" title="声音 (M)" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M11 4 5 9H2v6h3l6 5Z" />
+            <path class="mute" d="m16 9 6 6m0-6-6 6" />
+            <path class="listen" d="M15.8 8c2 2 2 6 0 8M19 5c4 4 4 10 0 14" />
+          </svg>
+        </button>
+        <button id="pause" aria-label="暂停与设置 (Esc)" title="暂停与设置 (Esc)">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3" /></svg>
+        </button>
+      </nav>
+      <div id="status">
+        <b id="mult"></b><span id="action"></span><i><em></em></i>
+      </div>
+      <div id="hint" hidden>
+        <svg viewBox="0 0 24 24"><path d="m4 6 16 6-16 6 4-6z" /></svg><span></span>
+      </div>
+      <div id="hpLabels"></div>
+      <footer>
+        <span class="keys"><kbd>WASD</kbd>移动</span>
+        <span class="keys"><kbd>Shift</kbd>疾跑</span>
+        <button data-key="KeyK"><kbd>K</kbd>二段跳</button>
+        <button data-key="KeyJ"><kbd>J</kbd><span id="attackText">出剑</span></button>
+        <button data-key="Space"><kbd id="dashKey">Space</kbd>冲刺</button>
+        <button data-key="Tab"><kbd>Tab</kbd>切界</button>
+        <button id="list"><kbd>P</kbd>挑战</button>
+        <button id="again"><kbd>R</kbd>重来</button>
+      </footer>
+      <div id="stick"><i></i></div>
+    </main>
+    <dialog id="panel">
+      <div class="top">
+        <h2 id="panelTitle">长街挑战</h2>
+        <button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="challenges"></div>
+      <div id="settings" hidden>
+        <p>沿街按 A 或 D，W 和 S 在屋檐与临水道之间移动。触屏拖动左侧摇杆，推到底疾跑。</p>
+        <p>
+          K 起跳，再按一次踏空。Space 冲刺，踩上新高台或空中首次切界可立即续冲。空中按 J 下劈，出剑命中后按 Tab
+          切界再追击。
+        </p>
+        <label
+          >镜头俯角 <output id="angleText"></output
+          ><input id="angle" type="range" min="35" max="55" step="1" value="47"
+        /></label>
+        <label
+          >镜头倍率 <output id="zoomText"></output
+          ><input id="zoom" type="range" min=".86" max="1.25" step=".01" value="1"
+        /></label>
+        <label>减少动态效果<input id="reduced" type="checkbox" /></label>
+        <label>计时挑战显示最佳路线影子<input id="ghost" type="checkbox" checked /></label>
+        <button class="primary" id="resume">继续游玩</button>
+      </div>
+      <div id="summary" hidden>
+        <div id="record"></div>
+        <p id="stats"></p>
+        <p id="advice"></p>
+        <button class="primary" id="retry">再来一次　R</button>
+      </div>
+      <div class="end">
+        <a href="./index.html" id="story">↖　回到剧情漫游</a><a href="./city.html">双城试游 ↗</a
+        ><button id="switchPage">选择挑战　P</button>
+      </div>
+    </dialog>
+    <div id="load" role="status"><strong>兩界</strong><span>飞檐 · 长街</span></div>
+    <script type="module" src="/src/run.ts"></script>
+  </body>
+</html>

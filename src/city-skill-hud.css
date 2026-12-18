@@ -1,0 +1,188 @@
+#citySkills {
+  --rim: #ffe7ac;
+  --ink: #322519;
+  --wash: #92502b99;
+  --diameter: 50px;
+  position: absolute;
+  right: 2.8vw;
+  bottom: 102px;
+  display: flex;
+  gap: 18px;
+  color: var(--rim);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#citySkills.mechanical {
+  --rim: #93f6f9;
+  --ink: #0a2634;
+  --wash: #07748b99;
+}
+#menu[open] ~ #citySkills,
+#frame:not([hidden]) ~ #citySkills,
+.clean #citySkills {
+  display: none;
+}
+.technique-face {
+  position: relative;
+  width: var(--diameter);
+  height: var(--diameter);
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 94%, var(--wash), transparent 65%), #08131bec;
+  box-shadow:
+    inset 0 0 0 1px #050c16a6,
+    0 2px 10px #03071380;
+}
+.technique-face svg {
+  width: 100%;
+  height: 100%;
+}
+.technique-track {
+  opacity: 0.22;
+}
+.technique-icon {
+  transform-origin: center;
+  filter: drop-shadow(0 0 3px var(--wash));
+}
+.technique-face b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font:
+    650 15px/1 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.technique-face kbd {
+  position: absolute;
+  right: -6px;
+  bottom: -2px;
+  line-height: 16px;
+  font-size: 12px;
+  background: var(--rim);
+  color: var(--ink);
+  border: 1px solid #241920b3;
+  box-shadow: 0 1px 4px #030713ae;
+}
+.technique > span {
+  display: block;
+  text-shadow:
+    0 1px 3px #030508,
+    0 0 7px #030508,
+    0 0 12px #030508;
+}
+.technique em {
+  font: 700 15px/1 var(--serif);
+  letter-spacing: 0.06em;
+  margin-right: 5px;
+}
+.technique strong {
+  font-size: 12px;
+  color: #fffaf2;
+  font-weight: 550;
+}
+.technique[data-state='windup'] .technique-face {
+  background: var(--rim);
+  color: var(--ink);
+  box-shadow: 0 0 14px var(--wash);
+}
+.technique[data-state='charging'] .technique-icon {
+  opacity: 0.12;
+}
+.technique[data-state='charging'] kbd {
+  color: var(--rim);
+  background: var(--ink);
+  border-color: var(--line);
+}
+.technique[data-state='spent'] {
+  opacity: 0.54;
+}
+#citySkills.finisher [data-kind='drop'][data-state='ready'] .technique-face {
+  outline: 2px solid var(--rim);
+  outline-offset: 2px;
+  box-shadow: 0 0 18px var(--rim);
+}
+#citySkills.finisher [data-kind='drop'] kbd {
+  z-index: 1;
+  background: white;
+  color: var(--ink);
+}
+#guide .practice a {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 14px;
+  background: var(--accent);
+  color: #0a1622;
+}
+#guide .practice a:hover,
+#guide .practice a:focus-visible {
+  background: white;
+}
+@media (max-width: 1050px) {
+  #citySkills {
+    bottom: 114px;
+  }
+}
+@media (max-width: 760px), (max-height: 550px) {
+  #citySkills {
+    --diameter: 40px;
+    gap: 16px;
+    bottom: 96px;
+    right: 4vw;
+  }
+  .technique-face {
+    margin-bottom: 4px;
+  }
+  .technique em {
+    display: none;
+  }
+  .technique-face b {
+    font-size: 12px;
+  }
+  .technique-face kbd {
+    min-width: 16px;
+    line-height: 14px;
+    font-size: 10px;
+  }
+}
+@media (max-width: 530px) {
+  #citySkills {
+    --diameter: 36px;
+    gap: 12px;
+    bottom: 112px;
+  }
+  body:not(.clean) #objective {
+    bottom: 112px;
+    max-width: calc(91vw - 132px);
+    padding-right: 0;
+  }
+  #goal {
+    font-size: 18px;
+  }
+  #hint {
+    line-height: 1.35;
+  }
+}
+@media (max-height: 550px) {
+  #citySkills {
+    bottom: 63px;
+  }
+  .technique > span {
+    display: none;
+  }
+  body:not(.clean) #objective {
+    bottom: 64px;
+  }
+}
+@media (max-width: 530px) and (max-height: 550px) {
+  #citySkills {
+    bottom: 89px;
+  }
+  body:not(.clean) #objective {
+    bottom: 89px;
+  }
+}

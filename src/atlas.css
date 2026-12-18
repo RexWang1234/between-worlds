@@ -1,0 +1,397 @@
+/* The engraved map has a dark frame that matches the merchant window.
+   Its active routes remain legible against both the silk and night plates. */
+dialog.atlas {
+  --accent: #a33728;
+  --muted: #928471;
+  --stamp: #d0ad57;
+  --paper: #f6e7c4;
+  --stroke: #213c3a;
+  --roof: #577772;
+  --edge-line: #eacd8759;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  padding: 0;
+  width: min(990px, calc(100vw - 32px), calc((100dvh - 160px) * 2.38));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #fffaea;
+  border: 1px solid #e3c88fac;
+  border-radius: 11px;
+  background:
+    radial-gradient(ellipse at 9% -10%, #75573572, transparent 55%), linear-gradient(145deg, #142624, #10191f);
+  box-shadow:
+    0 30px 90px #0009,
+    inset 0 0 0 4px #182323,
+    inset 0 0 0 5px var(--edge-line);
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+}
+dialog.atlas::backdrop {
+  background: #030c1791;
+  backdrop-filter: blur(4px);
+}
+dialog.atlas.at-night {
+  --accent: #ffa0a3;
+  --muted: #7895ac;
+  --paper: #102736;
+  --stroke: #adfff9;
+  --roof: #36688a;
+  --edge-line: #89deed4a;
+  border-color: #92e6f3a8;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #102031, #0b1320);
+}
+.at-head,
+.at-key,
+.at-key > span {
+  display: flex;
+  align-items: center;
+}
+.at-head {
+  gap: 12px;
+  padding: 17px clamp(18px, 2.4vw, 28px) 14px;
+}
+.at-head h2 {
+  font: 700 clamp(20px, 2.8vw, 27px) / 1.3 var(--serif);
+  letter-spacing: 0.14em;
+}
+.at-head .at-compass {
+  color: var(--tone);
+  width: 33px;
+  height: 33px;
+  stroke-width: 1.25;
+}
+.at-seals {
+  margin-left: auto;
+  color: #e7e2d1;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.at-seals b {
+  color: var(--tone);
+  font-size: 18px;
+}
+.at-close {
+  margin-left: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  border-radius: 50%;
+  color: var(--tone);
+}
+.at-close:hover {
+  background: #ffffff1c;
+}
+.at-chart {
+  margin: 0 9px;
+  aspect-ratio: 1000 / 420;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--stroke);
+  background:
+    radial-gradient(ellipse at 2% 95%, #a3afa5aa, transparent 46%),
+    radial-gradient(ellipse at 89% 5%, #b5bba7ae, transparent 50%),
+    repeating-linear-gradient(38deg, #ecd39e0f 0 1px, #95692d09 1px 2px), var(--paper);
+  border: 1px solid #f5d9ac;
+  box-shadow: inset 0 0 45px #99611b33;
+}
+.at-night .at-chart {
+  background:
+    radial-gradient(ellipse at 37% 20%, #2c608664, transparent 54%),
+    radial-gradient(ellipse at 90% 95%, #8e206536, transparent 55%), #0b172a;
+  border-color: var(--edge-line);
+  box-shadow: inset 0 0 38px #010818be;
+}
+.at-sun {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 7.4%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #bd4125b8;
+  box-shadow: 0 0 36px #ed7b393c;
+}
+.at-night .at-sun {
+  background: linear-gradient(#ff7659c9, #ff397196);
+  mask-image:
+    linear-gradient(#000 50%, transparent 52%), repeating-linear-gradient(#000 0 4px, transparent 4px 7px);
+}
+.at-chart > .at-land,
+.at-chart > .at-links {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  stroke: none;
+}
+.at-chart > .at-links path {
+  fill: none;
+  stroke: var(--stroke);
+  stroke-width: 1.7;
+  stroke-dasharray: 3.1 5.5;
+  opacity: 0.58;
+  vector-effect: non-scaling-stroke;
+}
+.at-chart > .at-links path.known,
+.at-chart > .at-links path.at-route {
+  stroke-dasharray: none;
+  stroke-width: 2.2;
+  opacity: 1;
+}
+.at-chart > .at-links path.at-route {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.at-tall {
+  display: none;
+}
+.at-place {
+  --pen: var(--stroke);
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: var(--y);
+  left: var(--x);
+  flex-direction: column;
+  padding: 0;
+  width: 11.5%;
+  color: var(--pen);
+  background: radial-gradient(ellipse 58% 41% at 50% 43%, var(--paper) 35%, transparent 92%);
+  border-radius: 5px;
+  transition: color 0.18s;
+}
+.at-place svg {
+  width: 94%;
+  height: auto;
+  fill: none;
+  stroke-width: 1.95;
+  transition: transform 0.16s;
+}
+.at-place .paper {
+  fill: var(--paper);
+}
+.at-place .roof {
+  fill: var(--roof);
+}
+.at-place .sun {
+  fill: var(--accent);
+}
+.at-place .lit {
+  stroke: #86f8ff;
+  stroke-width: 2.6;
+}
+.at-place:not(.known) svg {
+  opacity: 0.73;
+}
+.at-place.known svg {
+  filter: drop-shadow(1px 3px 2px #563c2124);
+}
+.at-night .at-place.known svg {
+  filter: drop-shadow(0 0 5px #18eaff88);
+}
+.at-label {
+  border: 1px solid #7667487a;
+  color: var(--pen);
+  border-radius: 2px;
+  background: var(--paper);
+  padding: 4px 0.37em 4px 0.48em;
+  letter-spacing: 0.11em;
+  font: 700 clamp(14px, 1.66vw, 17px) / 1.2 var(--serif);
+  white-space: nowrap;
+  box-shadow: 0 2px 4px #24222417;
+}
+.at-night .at-label {
+  border-color: #79afde6a;
+}
+.known .at-label {
+  background: var(--stroke);
+  color: var(--paper);
+}
+.at-place:is(.at-target, [aria-current='location'], :hover, :focus-visible) {
+  --pen: var(--accent);
+}
+.at-place:is(.at-target, :hover, :focus-visible) .at-label {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+.at-place[aria-current='location'] .at-label {
+  color: var(--paper);
+  background: var(--accent);
+  box-shadow:
+    0 0 0 1.5px var(--paper),
+    0 0 0 2.5px var(--accent);
+  border-color: transparent;
+}
+.at-place:is(:hover, :focus-visible) svg {
+  transform: translateY(-4px);
+  opacity: 1;
+}
+.at-place:focus-visible {
+  outline: 2px dotted var(--accent);
+}
+.at-stamp {
+  position: absolute;
+  top: 1%;
+  right: 1%;
+  width: 1.52em;
+  aspect-ratio: 1;
+  font: 700 clamp(11px, 1.4vw, 14px) / 1 var(--serif);
+  display: grid;
+  place-items: center;
+  background: #fff4c9;
+  color: #6f471a;
+  border: 1px solid #af7a35;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #2a241e45;
+}
+.at-stamp.boss {
+  color: #fffaea;
+  background: #a33728;
+  border-color: #ffebd4;
+}
+.at-stamp.found {
+  color: #eefffc;
+  background: #146c66;
+  border-color: #ddf1b9;
+}
+.at-key {
+  justify-content: center;
+  gap: clamp(15px, 3vw, 32px);
+  padding: 13px 9px 6px;
+  color: #e9e4d5;
+  font-size: 13px;
+}
+.at-key > span {
+  gap: 7px;
+}
+.at-key > span::before {
+  content: '';
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  box-shadow: 0 0 0 1px #fffff13d;
+  background: var(--stroke);
+}
+.at-key .at-here::before {
+  background: #db7464;
+  transform: rotate(45deg);
+}
+.at-key .at-fast::before {
+  background: #8fd6c8;
+}
+.at-night .at-key .at-fast::before {
+  background: var(--stroke);
+}
+.at-key .at-unknown::before {
+  background: none;
+  box-shadow: none;
+  border: 1px dashed #fdf2de9c;
+}
+.at-key .at-treasure::before {
+  background: #ffe199;
+  border-radius: 50%;
+}
+.at-message {
+  text-align: center;
+  padding: 2px 18px 17px;
+  font-size: 13px;
+  color: var(--tone);
+}
+@media (max-width: 660px) and (orientation: portrait) {
+  dialog.atlas {
+    width: min(470px, calc(100vw - 18px));
+  }
+  .at-chart {
+    aspect-ratio: auto;
+    height: clamp(370px, calc(100dvh - 190px), 570px);
+  }
+  .at-place {
+    left: var(--mx);
+    top: var(--my);
+    width: min(24%, 11dvh);
+  }
+  .at-tall {
+    display: block;
+  }
+  .at-wide {
+    display: none;
+  }
+  .at-sun {
+    left: 10%;
+    top: 25%;
+    width: 12%;
+  }
+  .at-key {
+    gap: clamp(8px, 3.2vw, 15px);
+    font-size: 12px;
+  }
+  .at-key > span {
+    gap: 5px;
+  }
+  .at-message {
+    min-height: 2.7em;
+    font-size: 12px;
+    padding-bottom: 13px;
+  }
+  .at-head {
+    gap: 7px;
+    padding: 15px 14px 12px;
+  }
+  .at-head h2 {
+    letter-spacing: 0.04em;
+  }
+  .at-head .at-compass {
+    width: 25px;
+    height: 25px;
+  }
+  .at-seals {
+    font-size: 12px;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  dialog.atlas {
+    width: min(calc(100vw - 24px), max(540px, calc((100dvh - 134px) * 2.38)));
+  }
+  .at-head {
+    padding: 9px 16px 6px;
+    gap: 9px;
+  }
+  .at-head h2 {
+    font-size: 20px;
+  }
+  .at-head .at-compass {
+    width: 26px;
+    height: 26px;
+  }
+  .at-label {
+    font-size: 13px;
+    padding-block: 3px;
+  }
+  .at-key {
+    padding-top: 8px;
+    font-size: 12px;
+  }
+  .at-message {
+    padding-bottom: 10px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .at-place svg {
+    transition: none;
+  }
+  .at-place:is(:hover, :focus-visible) svg {
+    transform: none;
+  }
+}
+.at-chart > .at-links path.ferry {
+  stroke: var(--accent);
+  stroke-dasharray: 9 5;
+}

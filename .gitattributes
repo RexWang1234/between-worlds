@@ -1,0 +1,2 @@
+# Preserve imported motion capture data byte for byte.
+tools/motion/*.bvh -text -diff

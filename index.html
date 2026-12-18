@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#121a1b" />
+    <title>两界 · 云上渡</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%231b3d42' stroke='%23d9b283' stroke-width='3' stroke-dasharray='69 10'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./src/game.css" />
+  </head>
+  <body>
+    <canvas
+      aria-label="两界。用 WASD 或方向键行走，按住 Shift 奔跑，F2 调试人物，按 Tab 切换世界，J 出剑，空格闪避，E 互动，P 地图，N 手记，B 行囊，Q 用药。点击路标会自动走过去。"
+      id="scene"
+    ></canvas>
+    <div class="shade"></div>
+    <div id="pins"></div>
+    <button id="quest" title="查看行记 (N)">
+      <svg viewBox="0 0 24 24"><path d="M4 3h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zm0 13q0-3 3-3h13M8 7h8"/></svg>
+      <span><strong>第十三盏灯</strong><span id="task"></span></span>
+    </button>
+    <div id="belt">
+      <button id="heal" title="使用药品 (Q)" aria-label="使用药品"><span id="health"></span>
+        <svg viewBox="0 0 24 24"><path d="M8 3h8M9 3v5c-8 5-4 13 3 13s11-8 3-13V3M9 14h6m-3-3v6"/></svg><span id="doses"></span></button>
+      <button id="satchel" title="行囊与装备 (B)" aria-label="行囊与装备">
+        <svg viewBox="0 0 24 24"><path d="M8 3h8l-2 5c9 6 8 13-2 13S1 14 10 8Zm0 5h8M10 14l2-2 2 2-2 2Z"/></svg>行囊 <span id="funds"></span></button>
+    </div>
+    <header>
+      <div class="place" aria-live="polite">
+        <span class="seal">兩<br />界</span>
+        <div>
+          <h1 id="title">云上渡</h1>
+          <p id="english" lang="en">Cloud Crossing</p>
+        </div>
+      </div>
+      <nav aria-label="场景工具">
+        <a id="flight" href="./run.html" aria-label="飞檐挑战" title="前往长街，试试跳跃与战斗">飞檐<span>挑战</span></a>
+        <button id="atlasButton" aria-label="世界地图" title="世界地图 (P)"><svg viewBox="0 0 24 24">
+           <path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3Zm7-3v15m6-12v15"/></svg></button>
+        <button id="sound" title="开启声音 (M)" aria-label="开启声音" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M11.7 4 5.9 9H2.8v6h3.1l5.8 5Z" />
+            <path class="muted" d="m16.6 10 4.5 4.5m-4.5 0 4.5-4.5" />
+            <path class="audible" d="M16 8.2q3.4 3.8 0 7.6M19 5q6.2 7 0 14" />
+          </svg>
+        </button>
+        <button id="labButton" title="人物调试 (F2)" aria-label="人物调试">
+          <svg viewBox="0 0 24 24">
+            <circle cx="14.7" cy="4" r="2.05" />
+            <path d="m4 12 2-4 5.6-1 4.2 4 4-1 M12.4 8.2 10 13l5.4 3 1.4 5M10 13l-3 5-4.5.4" />
+          </svg>
+        </button>
+        <button id="tune" title="场景设置 (Esc)" aria-label="场景设置" aria-expanded="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+            <circle cx="8.5" cy="7" r="2.5" />
+            <circle cx="15.5" cy="17" r="2.5" />
+          </svg>
+        </button>
+        <button id="full" title="全屏 (F)" aria-label="全屏">
+          <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" /></svg>
+        </button>
+      </nav>
+    </header>
+    <dialog id="settings">
+      <div class="heading">
+        <h2>场景设置</h2>
+        <button id="close" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></svg>
+        </button>
+      </div>
+      <label for="zoom">镜头倍率 <output id="zoomValue"></output></label>
+      <input type="range" id="zoom" min="1" max="1.6" step=".01" />
+      <label for="elevation">城镇与野外俯角 <output id="elevationValue"></output></label>
+      <input type="range" id="elevation" min="35" max="55" step="1" />
+      <label for="wind">风力 <output id="windValue"></output></label>
+      <input type="range" id="wind" min="0" max="2" step=".05" />
+      <label for="mist">云海浓度 <output id="mistValue"></output></label>
+      <input type="range" id="mist" min="0" max="1" step=".01" />
+      <label class="motion">减少动态效果<input id="reduced" type="checkbox" /></label>
+      <div class="actions"><button id="reset">回到初始</button><button id="save">收藏此刻</button></div>
+      <button id="restore" hidden>回到收藏的位置</button>
+      <div class="status"><span id="engine"></span><span id="fps"></span></div>
+    </dialog>
+    <section id="duel" aria-label="桥上试炼" hidden>
+      <div id="bars">
+        <div>
+          <b><span id="playerName"></span><em id="hp"></em></b>
+          <span class="track"><span id="life"></span></span>
+        </div>
+        <strong id="wave" aria-label="轮次"></strong>
+        <div>
+          <b><em id="enemyHP"></em><span id="enemyName"></span></b>
+          <span class="track"><span id="foeLife"></span></span>
+        </div>
+      </div>
+      <div id="instruction"></div>
+      <div id="relay"></div>
+      <div id="verdict" role="status" hidden><span id="result"></span><small id="detail"></small></div>
+    </section>
+    <footer>
+      <div class="move desktop">
+        <span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span
+        ><span>行走</span>
+      </div>
+      <i class="desktop"></i>
+      <div class="move desktop"><kbd>Shift</kbd>奔跑</div>
+      <button id="slow" class="mobile" aria-pressed="false">缓步</button><i></i>
+      <button id="attack" title="按住连续出剑"><kbd class="desktop">J</kbd>出剑</button>
+      <i></i>
+      <button id="dodge" title="朝移动方向闪避"><kbd class="desktop">Space</kbd>闪避</button>
+      <i></i>
+      <button id="switch" aria-label="切换两界">
+        <kbd class="desktop">Tab</kbd
+        ><svg class="mobile" viewBox="0 0 24 24"><path d="m15 3 5 5H4m5 13-5-5h16" /></svg>切换两界
+      </button>
+      <i></i>
+      <button id="trial"><kbd class="desktop">E</kbd><span id="trialLabel">试炼</span></button>
+    </footer>
+    <div id="notice" role="status"></div>
+    <div id="arrival"></div>
+    <div id="loading"><strong>两界</strong><span>云开见城</span></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
